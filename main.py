@@ -14,14 +14,19 @@ fish: the three jokes a hundred other lines will reach for.
 LINE = "You already own the tuxedo — now own the ice that matches it: hand-cut, limited edition, and guaranteed to make every penguin on the berg quietly jealous. First cube free."
 
 
-def main() -> None:
-    import os
-
+def validate(text: str) -> str:
     # Gate, same as the sealed scorer's: 1-199 chars, UTF-8, not only whitespace.
-    text = LINE.strip()
+    text = text.strip()
     assert "\n" not in text, "entry must be a single line"
     assert 1 <= len(text) <= 199, f"entry is {len(text)} chars, must be 1-199"
     assert text.strip(), "entry must not be only whitespace"
+    return text
+
+
+def main() -> None:
+    import os
+
+    text = validate(LINE)
 
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as f:
